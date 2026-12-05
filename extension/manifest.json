@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "VeriChain Security Interceptor",
+  "version": "1.0.0",
+  "description": "Zero-trust MV3 Attenuated Delegation Token Proxy and DOM Quarantine Bridge",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-proxy.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "permissions": [
+    "storage"
+  ]
+}

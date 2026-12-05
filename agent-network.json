@@ -1,0 +1,52 @@
+{
+  "network_id": "verichain-agentic-web-v1",
+  "name": "VeriChain Agentic Trust Network",
+  "version": "1.0.0",
+  "challenge": "Cognizant Open Agentic Web Challenge",
+  "runtime_entrypoint": "./runtime.js",
+  "crypto_schema": {
+    "algorithm": "ECDSA",
+    "namedCurve": "P-256",
+    "hash": "SHA-256",
+    "canonicalization": "RFC8785",
+    "extractable": false,
+    "public_key_format": "JWK"
+  },
+  "agents": {
+    "root_orchestrator": {
+      "id": "did:key:root-orchestrator",
+      "role": "Human Root & Policy Anchor",
+      "max_subdelegation_depth": 3,
+      "key_schema": { "kty": "EC", "crv": "P-256", "extractable": false },
+      "capabilities": {
+        "actions": ["read:http", "write:local_fs", "net:http_get", "net:http_post"],
+        "allowed_domains": ["api.github.com", "api.airline.com"],
+        "max_spend_limit": 500
+      }
+    },
+    "web_reader_subagent": {
+      "id": "did:key:web-reader-subagent",
+      "role": "Untrusted DOM Ingestion Sub-Agent",
+      "parent": "root_orchestrator",
+      "max_subdelegation_depth": 2,
+      "key_schema": { "kty": "EC", "crv": "P-256", "extractable": false },
+      "capabilities": {
+        "actions": ["read:http", "net:http_get"],
+        "allowed_domains": ["api.github.com", "api.airline.com"],
+        "max_spend_limit": 250
+      }
+    },
+    "procurement_subagent": {
+      "id": "did:key:procurement-subagent",
+      "role": "Bounded Execution Sub-Agent",
+      "parent": "root_orchestrator",
+      "max_subdelegation_depth": 1,
+      "key_schema": { "kty": "EC", "crv": "P-256", "extractable": false },
+      "capabilities": {
+        "actions": ["read:http", "write:local_fs"],
+        "allowed_domains": ["api.airline.com"],
+        "max_spend_limit": 200
+      }
+    }
+  }
+}

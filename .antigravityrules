@@ -1,0 +1,32 @@
+# ==============================================================================
+# VERICHAIN AGENT: PROJECT CONSTITUTION & MACHINE SPECIFICATION
+# TARGET HOST: Windows PC (2GB Total RAM / ~1GB Usable Free RAM)
+# RUNTIME MODE: Zero-Local-Footprint Pure In-Browser Execution
+# ==============================================================================
+meta:
+  project: "VeriChain Agent"
+  version: "1.0.0"
+  architecture: "Client-Side Zero-Process Static Web Application"
+  host_memory_ceiling_mb: 1024
+
+prohibitions:
+  - "NEVER invoke npm, npx, yarn, pnpm, or corepack under any circumstance."
+  - "NEVER execute node, deno, bun, docker, cargo, or background daemons as app runtime."
+  - "NEVER create package.json, node_modules, package-lock.json, or virtualenvs."
+  - "NEVER configure bundlers (vite, webpack, rollup, esbuild, parcel, swc)."
+  - "NEVER use external non-native crypto modules (no crypto-js, subtle-shim, etc.)."
+  - "NEVER store private cryptographic keys unencrypted in window.localStorage."
+
+tech_stack:
+  markup: "Pure HTML5 single-page application (index.html, verify-receipt.html)"
+  styling: "Tailwind CSS via official CDN script tag (https://cdn.tailwindcss.com)"
+  logic: "Vanilla ECMAScript 2022+ using native ES modules (<script type='module'>)"
+  cryptography: "Native W3C WebCrypto API (window.crypto.subtle) exclusively"
+  persistence: "Browser IndexedDB API with structured object stores"
+  serving_policy: "Serve via static HTTP (python -m http.server 8080 or Live Server) to bypass file:// ES6 CORS."
+
+security_invariants:
+  - "Fail-closed: Any missing token, invalid signature, expired timestamp, or scope violation halts execution."
+  - "RFC 8785 deterministic JSON canonicalization before SHA-256 digest and ECDSA P-256 signing."
+  - "Monotonic scope attenuation: Scope(Child) <= Scope(Parent)."
+  - "Memory guards: Cap DOM audit log to 100-entry ring buffer; debounce DAG rerenders via requestAnimationFrame."
