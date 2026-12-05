@@ -6,6 +6,7 @@
 [![Standards: RFC 8785 | WebCrypto ECDSA P-256](https://img.shields.io/badge/Standards-RFC%208785%20%7C%20ECDSA%20P--256-blue.svg)](#open-agentic-web-specification-conformance)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-10B981.svg)](https://kanangandhi93.github.io/verichain-agent/)
 [![Video Demo](https://img.shields.io/badge/Video%20Demo-YouTube-FF0000.svg)](https://youtu.be/6OAwMOxQUIY)
+[![Devpost](https://img.shields.io/badge/Devpost-Submission-003E54.svg)](https://devpost.com/software/verichain-agent)
 
 **Browser-Native Zero-Trust Cryptographic Delegation & Monotonic Scope Attenuation**
 
@@ -13,6 +14,7 @@ VeriChain Agent delivers sub-15ms client-side cryptographic intent verification 
 
 ## Live Public Demo & Endpoints
 
+- **Devpost Submission**: https://devpost.com/software/verichain-agent
 - **Video Walkthrough (YouTube)**: https://youtu.be/6OAwMOxQUIY
 - **SOC Command Center**: https://kanangandhi93.github.io/verichain-agent/
 - **Automated Self-Test Suite**: https://kanangandhi93.github.io/verichain-agent/?test=true
